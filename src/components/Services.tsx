@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calculator, FileText, TrendingUp, ClipboardCheck, Cloud, FileSpreadsheet } from "lucide-react";
+import { Calculator, FileText, Cloud, FileSpreadsheet } from "lucide-react";
 
 const services = [
   {
@@ -11,16 +11,6 @@ const services = [
     icon: FileText,
     title: "Consultation Fiscale",
     description: "Planification fiscale stratégique et conseils experts pour optimiser vos obligations fiscales."
-  },
-  {
-    icon: TrendingUp,
-    title: "Planification Financière",
-    description: "Stratégies personnalisées pour atteindre vos objectifs financiers à court et long terme."
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Audit et Vérification",
-    description: "Services d'audit rigoureux pour garantir la conformité et la transparence de vos états financiers."
   },
   {
     icon: Cloud,

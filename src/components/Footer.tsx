@@ -94,6 +94,26 @@ const Footer = () => {
                   Contact
                 </button>
               </li>
+              <li>
+                <a
+                  href="https://chic-kleicha-5ce5e9.netlify.app/fiche-entreprise"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                >
+                  Fiche entreprise
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://chic-kleicha-5ce5e9.netlify.app/immatriculation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                >
+                  Immatriculation
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -101,17 +121,16 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-bold mb-4">Contact</h3>
             <ul className="space-y-2 text-primary-foreground/80">
-              <li>123 Rue Principale</li>
-              <li>Montréal, QC H2X 1Y5</li>
-              <li>Canada</li>
+              <li>3310, 100e Avenue, Bureau 225</li>
+              <li>Laval, H7T 0J7</li>
               <li className="pt-2">
                 <a href="mailto:info@ecocomptable.ca" className="hover:text-primary-foreground transition-colors">
                   info@ecocomptable.ca
                 </a>
               </li>
               <li>
-                <a href="tel:+15145550123" className="hover:text-primary-foreground transition-colors">
-                  +1 (514) 555-0123
+                <a href="tel:+15145731267" className="hover:text-primary-foreground transition-colors">
+                  +1 (514) 573-1267
                 </a>
               </li>
             </ul>

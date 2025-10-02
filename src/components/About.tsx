@@ -2,7 +2,7 @@ import { CheckCircle2 } from "lucide-react";
 
 const features = [
   "Plus de 15 ans d'expérience",
-  "Équipe de comptables agréés",
+  "Équipe de comptables",
   "Approche écologique et numérique",
   "Service personnalisé et réactif"
 ];
@@ -23,7 +23,7 @@ const About = () => {
                 de qualité supérieure.
               </p>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Notre équipe de comptables agréés se dédie à fournir des solutions personnalisées qui répondent aux défis 
+                Notre équipe de comptables se dédie à fournir des solutions personnalisées qui répondent aux défis
                 uniques de chaque client, tout en utilisant les dernières technologies pour maximiser l'efficacité et la transparence.
               </p>
             </div>

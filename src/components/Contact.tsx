@@ -23,23 +23,95 @@ const Contact = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     try {
       contactSchema.parse(formData);
-      
+
+      // Format email data for Make.com webhook
+      const emailData = {
+        subject: `Ecocomptable.ca - ${formData.name}`,
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+        formattedMessage: `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8f9fa; padding: 20px;">
+  <div style="background-color: #5790AB; color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+    <h1 style="margin: 0; font-size: 24px;">Nouveau message de contact</h1>
+    <p style="margin: 10px 0 0 0; opacity: 0.9;">Écocomptable.ca</p>
+  </div>
+
+  <div style="background-color: white; padding: 30px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <div style="margin-bottom: 30px;">
+      <h2 style="color: #5790AB; font-size: 18px; margin-bottom: 15px; border-bottom: 2px solid #5790AB; padding-bottom: 10px;">📋 Informations du client</h2>
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+          <td style="padding: 8px 0; color: #666; font-weight: bold; width: 100px;">Nom:</td>
+          <td style="padding: 8px 0; color: #333;">${formData.name}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0; color: #666; font-weight: bold;">Email:</td>
+          <td style="padding: 8px 0;"><a href="mailto:${formData.email}" style="color: #5790AB; text-decoration: none;">${formData.email}</a></td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0; color: #666; font-weight: bold;">Téléphone:</td>
+          <td style="padding: 8px 0;"><a href="tel:${formData.phone}" style="color: #5790AB; text-decoration: none;">${formData.phone}</a></td>
+        </tr>
+      </table>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <h2 style="color: #5790AB; font-size: 18px; margin-bottom: 15px; border-bottom: 2px solid #5790AB; padding-bottom: 10px;">💬 Message</h2>
+      <p style="color: #333; line-height: 1.6; white-space: pre-wrap; background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 0;">${formData.message}</p>
+    </div>
+
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0; color: #999; font-size: 12px; text-align: center;">
+      <p style="margin: 0;">Reçu le ${new Date().toLocaleDateString('fr-CA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'America/Toronto'
+      })}</p>
+    </div>
+  </div>
+</div>
+        `.trim()
+      };
+
+      // Send to Make.com webhook
+      const response = await fetch('https://hook.us2.make.com/y5baaiugrd8iaoodp6qyje5kuce8d5me', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(emailData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Échec de l\'envoi');
+      }
+
       toast({
         title: "Message envoyé!",
         description: "Nous vous contacterons bientôt.",
       });
-      
+
       setFormData({ name: "", email: "", phone: "", message: "" });
     } catch (error) {
       if (error instanceof z.ZodError) {
         toast({
           title: "Erreur de validation",
           description: error.errors[0].message,
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Erreur d'envoi",
+          description: "Une erreur s'est produite. Veuillez réessayer.",
           variant: "destructive",
         });
       }
@@ -140,9 +212,8 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Adresse</h3>
                     <p className="text-muted-foreground">
-                      123 Rue Principale<br />
-                      Montréal, QC H2X 1Y5<br />
-                      Canada
+                      3310, 100e Avenue, Bureau 225<br />
+                      Laval, H7T 0J7
                     </p>
                   </div>
                 </div>
@@ -174,7 +245,7 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Téléphone</h3>
                     <p className="text-muted-foreground">
-                      +1 (514) 555-0123
+                      +1 (514) 573-1267
                     </p>
                   </div>
                 </div>
